@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Card Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>⚡ Pokémon Card Generator</h1>
+    <p>Design your own trading card, then download it as an image.</p>
+  </header>
+
+  <main class="layout">
+    <!-- ============ FORM ============ -->
+    <section class="panel form-panel" aria-label="Card settings">
+      <h2>Card Details</h2>
+
+      <label>
+        Name
+        <input id="f-name" type="text" maxlength="20" value="Sparkmouse" />
+      </label>
+
+      <div class="row">
+        <label>
+          HP
+          <input id="f-hp" type="number" min="10" max="999" step="10" value="70" />
+        </label>
+        <label>
+          Type
+          <select id="f-type">
+            <option value="grass">Grass</option>
+            <option value="fire">Fire</option>
+            <option value="water">Water</option>
+            <option value="lightning" selected>Lightning</option>
+            <option value="psychic">Psychic</option>
+            <option value="fighting">Fighting</option>
+            <option value="darkness">Darkness</option>
+            <option value="metal">Metal</option>
+            <option value="fairy">Fairy</option>
+            <option value="dragon">Dragon</option>
+            <option value="colorless">Colorless</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <label>
+          Stage
+          <select id="f-stage">
+            <option value="Basic" selected>Basic</option>
+            <option value="Stage 1">Stage 1</option>
+            <option value="Stage 2">Stage 2</option>
+          </select>
+        </label>
+        <label>
+          Species
+          <input id="f-species" type="text" maxlength="24" value="Static Mouse" />
+        </label>
+      </div>
+
+      <label>
+        Artwork
+        <input id="f-image" type="file" accept="image/*" />
+      </label>
+
+      <fieldset class="attacks">
+        <legend>Attacks</legend>
+
+        <div class="attack-edit">
+          <div class="row">
+            <label>
+              Attack 1 energy
+              <input id="f-a1-cost" type="number" min="0" max="5" value="1" />
+            </label>
+            <label>
+              Damage
+              <input id="f-a1-dmg" type="text" maxlength="4" value="20" />
+            </label>
+          </div>
+          <label>
+            Attack 1 name
+            <input id="f-a1-name" type="text" maxlength="22" value="Quick Zap" />
+          </label>
+          <label>
+            Attack 1 text
+            <input id="f-a1-text" type="text" maxlength="80" value="Flip a coin. If heads, the foe is paralyzed." />
+          </label>
+        </div>
+
+        <div class="attack-edit">
+          <div class="row">
+            <label>
+              Attack 2 energy
+              <input id="f-a2-cost" type="number" min="0" max="5" value="2" />
+            </label>
+            <label>
+              Damage
+              <input id="f-a2-dmg" type="text" maxlength="4" value="50" />
+            </label>
+          </div>
+          <label>
+            Attack 2 name
+            <input id="f-a2-name" type="text" maxlength="22" value="Thunder Dash" />
+          </label>
+          <label>
+            Attack 2 text
+            <input id="f-a2-text" type="text" maxlength="80" value="This attack does 10 more damage for each Lightning Energy." />
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="row three">
+        <label>
+          Weakness
+          <select id="f-weak">
+            <option value="">—</option>
+            <option value="grass">Grass</option>
+            <option value="fire">Fire</option>
+            <option value="water">Water</option>
+            <option value="lightning">Lightning</option>
+            <option value="psychic">Psychic</option>
+            <option value="fighting" selected>Fighting</option>
+            <option value="darkness">Darkness</option>
+            <option value="metal">Metal</option>
+            <option value="fairy">Fairy</option>
+            <option value="dragon">Dragon</option>
+          </select>
+        </label>
+        <label>
+          Resistance
+          <select id="f-resist">
+            <option value="" selected>—</option>
+            <option value="grass">Grass</option>
+            <option value="fire">Fire</option>
+            <option value="water">Water</option>
+            <option value="lightning">Lightning</option>
+            <option value="psychic">Psychic</option>
+            <option value="fighting">Fighting</option>
+            <option value="darkness">Darkness</option>
+            <option value="metal">Metal</option>
+            <option value="fairy">Fairy</option>
+            <option value="dragon">Dragon</option>
+          </select>
+        </label>
+        <label>
+          Retreat
+          <input id="f-retreat" type="number" min="0" max="5" value="1" />
+        </label>
+      </div>
+
+      <label>
+        Flavor text
+        <input id="f-flavor" type="text" maxlength="90" value="It stores static in its cheeks and discharges it when startled." />
+      </label>
+
+      <div class="row">
+        <label>
+          Illustrator
+          <input id="f-illus" type="text" maxlength="24" value="You" />
+        </label>
+        <label>
+          Card No.
+          <input id="f-cardno" type="text" maxlength="10" value="025/151" />
+        </label>
+      </div>
+
+      <button id="download-btn" class="primary" type="button">⬇ Download Card</button>
+    </section>
+
+    <!-- ============ PREVIEW ============ -->
+    <section class="panel preview-panel" aria-label="Card preview">
+      <div id="card" class="card type-lightning">
+        <div class="card-top">
+          <span class="stage" id="c-stage">Basic</span>
+          <span class="name" id="c-name">Sparkmouse</span>
+          <span class="hp"><small>HP</small><span id="c-hp">70</span><span class="type-emoji" id="c-type-emoji"></span></span>
+        </div>
+
+        <div class="art-frame">
+          <img id="c-image" alt="" />
+          <div class="art-placeholder" id="c-placeholder">Add artwork ✨</div>
+        </div>
+
+        <div class="species-bar">
+          <span id="c-species">Static Mouse</span>
+        </div>
+
+        <div class="attacks-display">
+          <div class="attack" id="c-a1">
+            <span class="cost" id="c-a1-cost"></span>
+            <span class="atk-main">
+              <span class="atk-name" id="c-a1-name">Quick Zap</span>
+              <span class="atk-text" id="c-a1-text">Flip a coin. If heads, the foe is paralyzed.</span>
+            </span>
+            <span class="dmg" id="c-a1-dmg">20</span>
+          </div>
+          <div class="attack" id="c-a2">
+            <span class="cost" id="c-a2-cost"></span>
+            <span class="atk-main">
+              <span class="atk-name" id="c-a2-name">Thunder Dash</span>
+              <span class="atk-text" id="c-a2-text">This attack does 10 more damage for each Lightning Energy.</span>
+            </span>
+            <span class="dmg" id="c-a2-dmg">50</span>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <span class="stat">weakness <b id="c-weak"></b></span>
+          <span class="stat">resistance <b id="c-resist"></b></span>
+          <span class="stat">retreat <b id="c-retreat"></b></span>
+        </div>
+
+        <div class="flavor" id="c-flavor">It stores static in its cheeks and discharges it when startled.</div>
+
+        <div class="card-footer">
+          <span id="c-illus">Illus. You</span>
+          <span id="c-cardno">025/151</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
